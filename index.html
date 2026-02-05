@@ -1,0 +1,597 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <style>
+      .img:hover {
+        transform: scale(1.02);
+      }
+      .avatar-box {
+        display: none;
+      }
+      .create {
+        display: none;
+      }
+
+      .menuappear {
+        display: none;
+        width: 72px;
+        flex-direction: column;
+        align-items: center;
+        padding-top: 10px;
+      }
+
+      .menuappear.active {
+        display: flex;
+      }
+
+      .menubar.inactive {
+        display: none;
+      }
+    </style>
+  </head>
+  <body class="flex bg-black flex-col font-sans relative text-white p-5">
+    <div class="top flex gap-40">
+      <div class="top1 flex">
+        <div class="logo flex gap-5 items-center">
+          <img class="menuBtn w-8 h-auto" src="images/icons8-menu-50.png" />
+          <img class="w-30 h-auto" src="images/you.png" />
+        </div>
+      </div>
+      <div class="top2 flex gap-2 justify-center items-center">
+        <input
+          class="w-150 h-13 bg-zinc-800 rounded-[50px] px-5"
+          type="text "
+          placeholder="Введите запрос.."
+        />
+        <img class="w-7 h-6" src="images/icons8-клавиатура-30.png" />
+        <img class="w-8 h-auto" src="images/icons8-поиск-50.png" />
+        <img class="w-8 h-auto" src="images/icons8-microphone-48.png" />
+      </div>
+      <div class="top3 flex justify-center items-center gap-5">
+        <div
+          class="createBtn bg-zinc-800 rounded-[40px] flex gap-2 px-3 py-2 hover:bg-zinc-700"
+        >
+          <img src="images/icons8-сложение-24.png" />
+          <h2>Cоздать</h2>
+        </div>
+        <img src="images/icons8-колокол-24.png" />
+        <img
+          class="avatar w-13 h-13"
+          src="images/Screenshot 2026-02-04 at 20.13.35.png"
+        />
+      </div>
+    </div>
+
+    <div
+      class="avatar-box flex flex-col z-7 absolute top-20 right-5 bg-zinc-800 rounded-[15px]"
+    >
+      <div
+        class="ava flex gap-3 justify-start items-center hover:bg-zinc-700 pr-15 p-3 rounded-[15px]"
+      >
+        <img
+          class="w-7 h-7"
+          src="images/Screenshot_2026-02-04_at_20.13.35-removebg-preview.png"
+        />
+        <p>
+          Akimjan Aiganym <br />
+          @aiganymakimjan
+        </p>
+      </div>
+      <div
+        class="av flex gap-3 justify-start items-center hover:bg-zinc-700 pr-15 px-5 py-3 rounded-[15px]"
+      >
+        <img class="w-5 h-5" src="images/s1.png" />
+        <p>Google аккаунт</p>
+      </div>
+
+      <div
+        class="av flex gap-3 justify-start items-center hover:bg-zinc-700 pr-15 px-5 py-3 rounded-[15px]"
+      >
+        <img class="w-5 h-5" src="images/s2.png" />
+        <p>Сменить аккаунт</p>
+      </div>
+      <div
+        class="av flex gap-3 justify-start items-center hover:bg-red-500 pr-15 px-5 py-3 rounded-[15px]"
+      >
+        <img class="w-5 h-5" src="images/s3.png" />
+        <p>Выйти</p>
+      </div>
+      <div
+        class="av flex gap-3 justify-start items-center hover:bg-zinc-700 pr-15 px-5 py-3 rounded-[15px]"
+      >
+        <img class="w-5 h-5" src="images/s4.png" />
+        <p>Творческая студия Youtube</p>
+      </div>
+      <div
+        class="av flex gap-3 justify-start items-center hover:bg-zinc-700 pr-15 px-5 py-3 rounded-[15px]"
+      >
+        <img class="w-5 h-5" src="images/s5.png" />
+        <p>Покупки и платная подписка</p>
+      </div>
+      <div
+        class="av flex gap-3 justify-start items-center hover:bg-zinc-700 pr-15 px-5 py-3 rounded-[15px]"
+      >
+        <img class="w-5 h-5" src="images/icons8-avatar-24.png" />
+        <p>Ваши данные</p>
+      </div>
+      <div
+        class="av flex gap-3 justify-start items-center hover:bg-zinc-700 pr-15 px-5 py-3 rounded-[15px]"
+      >
+        <img class="w-5 h-5" src="images/s7.png" />
+        <p>Тема: как на устройстве</p>
+      </div>
+      <div
+        class="av flex gap-3 justify-start items-center hover:bg-zinc-700 pr-15 px-5 py-3 rounded-[15px]"
+      >
+        <img class="w-5 h-5" src="images/s8.png" />
+        <p>Язык интерфейса: русский</p>
+      </div>
+      <div
+        class="av flex gap-3 justify-start items-center hover:bg-zinc-700 pr-15 px-5 py-3 rounded-[15px]"
+      >
+        <img class="w-5 h-5" src="images/s9.png" />
+        <p>Безопасный режим откл</p>
+      </div>
+      <div
+        class="av flex gap-3 justify-start items-center hover:bg-zinc-700 pr-15 px-5 py-3 rounded-[15px]"
+      >
+        <img class="w-5 h-5" src="images/s10.png" />
+        <p>Страна Казахстан</p>
+      </div>
+      <div
+        class="av flex gap-3 justify-start items-center hover:bg-zinc-700 pr-15 px-5 py-3 rounded-[15px]"
+      >
+        <img class="w-5 h-5" src="images/icons8-клавиатура-30.png" />
+        <p>Быстрые клавиши</p>
+      </div>
+      <div
+        class="av flex gap-3 justify-start items-center hover:bg-zinc-700 pr-15 px-5 py-3 rounded-[15px]"
+      >
+        <img class="w-5 h-5" src="images/icons8-settings-48.png" />
+        <p>Настройки</p>
+      </div>
+      <div
+        class="av flex gap-3 justify-start items-center hover:bg-zinc-700 pr-15 px-5 py-3 rounded-[15px]"
+      >
+        <img class="w-5 h-5" src="images/icons8-question-50.png" />
+        <p>Справка</p>
+      </div>
+      <div
+        class="av flex gap-3 justify-start items-center hover:bg-zinc-700 pr-15 px-5 py-3 rounded-[15px]"
+      >
+        <img class="w-5 h-5" src="images/icons8-urgent-message-30.png" />
+        <p>Отправить отзыв</p>
+      </div>
+    </div>
+
+    <div
+      class="create flex flex-col z-5 absolute top-20 right-35 bg-zinc-800 rounded-[15px]"
+    >
+      <div
+        class="av flex gap-3 justify-start items-center hover:bg-zinc-700 px-3 py-2 rounded-[15px]"
+      >
+        <img class="w-10 h-10" src="images/video1.png" />
+        <p>Добавить видео</p>
+      </div>
+      <div
+        class="av flex gap-3 justify-start items-center hover:bg-zinc-700 px-3 py-2 rounded-[15px]"
+      >
+        <img class="w-10 h-10" src="images/video3.png" />
+        <p>Начать трансляцию</p>
+      </div>
+      <div
+        class="av flex gap-3 justify-start items-center hover:bg-zinc-700 px-3 py-2 rounded-[15px]"
+      >
+        <img class="w-10 h-10" src="images/v2.png" />
+        <p>Создать запсиь</p>
+      </div>
+    </div>
+
+    <div class="center flex">
+      <div class="menuappear flex-col gap-8">
+        <div
+          class="flex flex-col items-center gap-1 cursor-pointer hover:bg-zinc-800 p-2 rounded-lg"
+        >
+          <img class="w-6 h-6" src="images/icons8-главная-24.png" />
+          <p class="text-[10px]">Главная</p>
+        </div>
+        <div
+          class="flex flex-col items-center gap-1 cursor-pointer hover:bg-zinc-800 p-2 rounded-lg"
+        >
+          <img class="w-10 h-10" src="images/icon2-removebg-preview.png" />
+          <p class="text-[10px]">Shorts</p>
+        </div>
+        <div
+          class="flex flex-col items-center gap-1 cursor-pointer hover:bg-zinc-800 p-2 rounded-lg"
+        >
+          <img class="w-10 h-10" src="images/follow.png" />
+          <p class="text-[10px]">Подписки</p>
+        </div>
+        <div
+          class="flex flex-col items-center gap-1 cursor-pointer hover:bg-zinc-800 p-2 rounded-lg"
+        >
+          <img class="w-10 h-10" src="images/your.png" />
+          <p class="text-[10px]">Вы</p>
+        </div>
+      </div>
+      <navbar class="menubar flex flex-col">
+        <div class="part1 flex flex-col gap-5 p-4 border-b-1 border-white">
+          <div
+            class="n flex gap-5 justify-center items-center rounded-[20px] hover:bg-zinc-700"
+          >
+            <img src="images/icons8-главная-24.png" />
+            <p>Главная</p>
+          </div>
+          <div
+            class="n flex gap-5 justify-center items-center hover:bg-zinc-700 rounded-[20px]"
+          >
+            <img class="w-10 h-auto" src="images/icon2-removebg-preview.png" />
+            <p>Shorts</p>
+          </div>
+        </div>
+        <div class="part2 flex flex-col gap-5 p-4">
+          <div
+            class="n flex gap-5 justify-start items-center hover:bg-zinc-700 rounded-[20px]"
+          >
+            <img class="w-10 h-auto" src="images/b1-removebg-preview.png" />
+            <p>Ted talks</p>
+          </div>
+          <div
+            class="n flex gap-5 justify-start items-center hover:bg-zinc-700 rounded-[20px]"
+          >
+            <img class="w-10 h-auto" src="images/b2-removebg-preview.png" />
+            <p>CNN</p>
+          </div>
+          <div
+            class="n flex gap-5 jjustify-start items-center hover:bg-zinc-700 rounded-[20px]"
+          >
+            <img class="w-10 h-auto" src="images/b3-removebg-preview.png" />
+            <p>idle</p>
+          </div>
+          <div
+            class="n flex gap-5 justify-start items-center hover:bg-zinc-700 rounded-[20px]"
+          >
+            <img class="w-10 h-auto" src="images/b4-removebg-preview.png" />
+            <p>League of le.</p>
+          </div>
+          <div
+            class="n flex gap-5 justify-start items-center hover:bg-zinc-700 rounded-[20px]"
+          >
+            <img class="w-10 h-auto" src="images/b5-removebg-preview.png" />
+            <p>nastya fedko</p>
+          </div>
+          <div
+            class="n flex gap-5 justify-start items-center hover:bg-zinc-700 rounded-[20px]"
+          >
+            <img class="w-10 h-auto" src="images/b6-removebg-preview.png" />
+            <p>IELTS adva..</p>
+          </div>
+          <div
+            class="n flex gap-5 justify-start items-center hover:bg-zinc-700 rounded-[20px]"
+          >
+            <img class="w-10 h-auto" src="images/b7-removebg-preview.png" />
+            <p>Chase Atlantic</p>
+          </div>
+          <div
+            class="n flex gap-5 justify-start items-center hover:bg-zinc-700 rounded-[20px]"
+          >
+            <img class="w-10 h-auto" src="images/b8-removebg-preview.png" />
+            <p>The Neighbou..</p>
+          </div>
+          <div
+            class="n flex gap-5 justify-start items-center hover:bg-zinc-700 rounded-[20px]"
+          >
+            <img class="w-10 h-auto" src="images/toha-removebg-preview.png" />
+            <p>Toha Apke</p>
+          </div>
+          <div
+            class="n flex gap-5 justify-start items-center hover:bg-zinc-700 rounded-[20px]"
+          >
+            <img class="w-10 h-auto" src="images/ddal-removebg-preview.png" />
+            <p>Ddal.</p>
+          </div>
+          <div
+            class="n flex gap-5 justify-start items-center hover:bg-zinc-700 rounded-[20px]"
+          >
+            <img class="w-10 h-auto" src="images/eng-removebg-preview.png" />
+            <p>Инглекс</p>
+          </div>
+        </div>
+      </navbar>
+
+      <div class="content flex flex-col gap-10">
+        <div class="names flex gap-5 py-5">
+          <div
+            class="box bg-white px-5 flex justify-center items-center py-3 h-10 rounded-[20px] text-black hover:bg-black hover:text-white"
+          >
+            <p>Все</p>
+          </div>
+          <div
+            class="box px-5 py-3 bg-zinc-800 flex h-10 justify-center items-center rounded-[20px] hover:bg-white hover:text-black"
+          >
+            <p>Музыка</p>
+            <p></p>
+          </div>
+          <div
+            class="box px-5 py-3 bg-zinc-800 flex h-10 justify-center items-center rounded-[20px] hover:bg-white hover:text-black"
+          >
+            <p>Джемы</p>
+            <p></p>
+          </div>
+          <div
+            class="box px-5 py-3 bg-zinc-800 flex h-10 justify-center items-center rounded-[20px] hover:bg-white hover:text-black"
+          >
+            <p>В эфире</p>
+            <p></p>
+          </div>
+          <div
+            class="box px-5 py-3 bg-zinc-800 flex h-10 justify-center items-center rounded-[20px] hover:bg-white hover:text-black"
+          >
+            <p>Ситкомы</p>
+            <p></p>
+          </div>
+          <div
+            class="box px-5 py-3 bg-zinc-800 flex h-10 justify-center items-center rounded-[20px] hover:bg-white hover:text-black"
+          >
+            <p>Анимация</p>
+            <p></p>
+          </div>
+          <div
+            class="box px-5 py-3 bg-zinc-800 flex h-10 justify-center items-center rounded-[20px] hover:bg-white hover:text-black"
+          >
+            <p>Туризм</p>
+            <p></p>
+          </div>
+          <div
+            class="box px-5 py-3 bg-zinc-800 flex h-10 justify-center items-center rounded-[20px] hover:bg-white hover:text-black"
+          >
+            <p>Кулинария</p>
+            <p></p>
+          </div>
+          <div
+            class="box px-5 py-3 bg-zinc-800 flex h-10 justify-center items-center rounded-[20px] hover:bg-white hover:text-black"
+          >
+            <p>Ремесло</p>
+            <p></p>
+          </div>
+          <div
+            class="box px-5 py-3 bg-zinc-800 flex h-10 justify-center items-center rounded-[20px] hover:bg-white hover:text-black"
+          >
+            <p>Новое</p>
+            <p></p>
+          </div>
+        </div>
+        <div class="videos grid grid-cols-3 w-300 h-170 grid-rows-2 gap-5 p-3">
+          <div
+            class="video rounded-[20px] flex flex-col overflow-hidden hover:bg-zinc-800"
+          >
+            <img class="img rounded-[20px]" src="images/y1.jpg" />
+            <div class="text p-3">
+              <p>Pharrell Williams- Double Life (From "Despicable Me 4")</p>
+
+              <div class="view flex gap-30">
+                <div class="p flex gap-5">
+                  <p class="text-gray-300">55M views</p>
+                  <p class="text-gray-300">• 1 year before</p>
+                </div>
+                <img class="h-5 w-6" src="images/menu.png" />
+              </div>
+            </div>
+          </div>
+          <div
+            class="video rounded-[20px] flex flex-col overflow-hidden hover:bg-zinc-800"
+          >
+            <img class="img rounded-[20px]" src="images/mill.avif" />
+            <div class="text p-3">
+              <p>Tommy Richman- MILLION DOLLAR BABY(Officail music video)</p>
+
+              <div class="view flex gap-30">
+                <div class="p flex gap-5">
+                  <p class="text-gray-300">101M views</p>
+                  <p class="text-gray-300">• 1 year before</p>
+                </div>
+                <img class="h-5 w-6" src="images/menu.png" />
+              </div>
+            </div>
+          </div>
+          <div
+            class="video rounded-[20px] flex flex-col overflow-hidden hover:bg-zinc-800"
+          >
+            <img class="img rounded-[20px]" src="images/y3.avif" />
+            <div class="text p-3">
+              <p>
+                Everything great about spiderman - Miles Morales-(Across the
+                spiderverse)
+              </p>
+
+              <div class="view flex gap-30">
+                <div class="p flex gap-3">
+                  <p class="text-gray-300">6M views</p>
+                  <p class="text-gray-300">• 6 monthsbefore</p>
+                </div>
+                <img class="h-5 w-6" src="images/menu.png" />
+              </div>
+            </div>
+          </div>
+          <div
+            class="video rounded-[20px] flex flex-col overflow-hidden hover:bg-zinc-800"
+          >
+            <img class="img rounded-[20px]" src="images/rio.jpg" />
+            <div class="text p-3">
+              <p>I Wanna Party Song - RIO(2011) Movie clip</p>
+
+              <div class="view flex gap-30">
+                <div class="p flex gap-5">
+                  <p class="text-gray-300">8M views</p>
+                  <p class="text-gray-300">• 6 years before</p>
+                </div>
+                <img class="h-5 w-6" src="images/menu.png" />
+              </div>
+            </div>
+          </div>
+          <div
+            class="video rounded-[20px] flex flex-col overflow-hidden hover:bg-zinc-800"
+          >
+            <img class="img rounded-[20px]" src="images/y5.avif" />
+            <div class="text p-3">
+              <p>Polly Pie- КАК ЭКОНОМИТЬ 50 ЧАСОВ В НЕДЕЛЮ</p>
+
+              <div class="view flex gap-30">
+                <div class="p flex gap-3">
+                  <p class="text-gray-300">1.1M views</p>
+                  <p class="text-gray-300">• 7 days before</p>
+                </div>
+                <img class="h-5 w-6" src="images/menu.png" />
+              </div>
+            </div>
+          </div>
+          <div
+            class="video rounded-[20px] flex flex-col overflow-hidden hover:bg-zinc-800"
+          >
+            <img class="img rounded-[20px]" src="images/y7.avif" />
+            <div class="text p-3">
+              <p>Как жить эту жизнь ?</p>
+
+              <div class="view flex gap-30">
+                <div class="p flex gap-5">
+                  <p class="text-gray-300">11k views</p>
+                  <p class="text-gray-300">• 4 days before</p>
+                </div>
+                <img class="h-5 w-6" src="images/menu.png" />
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="videos grid grid-cols-3 w-300 h-170 grid-rows-2 gap-5 p-3">
+          <div
+            class="video rounded-[20px] flex flex-col overflow-hidden hover:bg-zinc-800"
+          >
+            <img class="img rounded-[20px]" src="images/d1.png" />
+            <div class="text p-3">
+              <p>Study playlist - relaxing music </p>
+
+              <div class="view flex gap-30">
+                <div class="p flex gap-5">
+                  <p class="text-gray-300">2M views</p>
+                  <p class="text-gray-300">• 3 year before</p>
+                </div>
+                <img class="h-5 w-6" src="images/menu.png" />
+              </div>
+            </div>
+          </div>
+          <div
+            class="video rounded-[20px] flex flex-col overflow-hidden hover:bg-zinc-800"
+          >
+            <img class="img rounded-[20px]" src="images/d2.png" />
+            <div class="text p-3">
+              <p>Saddraddin - Baqyt</p>
+
+              <div class="view flex gap-30">
+                <div class="p flex gap-5">
+                  <p class="text-gray-300">5 M views</p>
+                  <p class="text-gray-300">• 1 year before</p>
+                </div>
+                <img class="h-5 w-6" src="images/menu.png" />
+              </div>
+            </div>
+          </div>
+          <div
+            class="video rounded-[20px] flex flex-col overflow-hidden hover:bg-zinc-800"
+          >
+            <img class="img rounded-[20px]" src="images/y3.avif" />
+            <div class="text p-3">
+              <p>
+                Everything great about spiderman - Miles Morales-(Across the
+                spiderverse)
+              </p>
+
+              <div class="view flex gap-30">
+                <div class="p flex gap-3">
+                  <p class="text-gray-300">6M views</p>
+                  <p class="text-gray-300">• 6 monthsbefore</p>
+                </div>
+                <img class="h-5 w-6" src="images/menu.png" />
+              </div>
+            </div>
+          </div>
+          <div
+            class="video rounded-[20px] flex flex-col overflow-hidden hover:bg-zinc-800"
+          >
+            <img class="img rounded-[20px]" src="images/rio.jpg" />
+            <div class="text p-3">
+              <p>I Wanna Party Song - RIO(2011) Movie clip</p>
+
+              <div class="view flex gap-30">
+                <div class="p flex gap-5">
+                  <p class="text-gray-300">8M views</p>
+                  <p class="text-gray-300">• 6 years before</p>
+                </div>
+                <img class="h-5 w-6" src="images/menu.png" />
+              </div>
+            </div>
+          </div>
+          <div
+            class="video rounded-[20px] flex flex-col overflow-hidden hover:bg-zinc-800"
+          >
+            <img class="img rounded-[20px]" src="images/y5.avif" />
+            <div class="text p-3">
+              <p>Polly Pie- КАК ЭКОНОМИТЬ 50 ЧАСОВ В НЕДЕЛЮ</p>
+
+              <div class="view flex gap-30">
+                <div class="p flex gap-3">
+                  <p class="text-gray-300">1.1M views</p>
+                  <p class="text-gray-300">• 7 days before</p>
+                </div>
+                <img class="h-5 w-6" src="images/menu.png" />
+              </div>
+            </div>
+          </div>
+          <div
+            class="video rounded-[20px] flex flex-col overflow-hidden hover:bg-zinc-800"
+          >
+            <img class="img rounded-[20px]" src="images/y7.avif" />
+            <div class="text p-3">
+              <p>Как жить эту жизнь ?</p>
+
+              <div class="view flex gap-30">
+                <div class="p flex gap-5">
+                  <p class="text-gray-300">11k views</p>
+                  <p class="text-gray-300">• 4 days before</p>
+                </div>
+                <img class="h-5 w-6" src="images/menu.png" />
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      const avatarBox = document.querySelector(".avatar-box");
+      const avatar = document.querySelector(".avatar");
+
+      avatar.addEventListener("click", function () {
+        avatarBox.classList.toggle("avatar-box");
+      });
+
+      const createBtn = document.querySelector(".createBtn");
+      const createBox = document.querySelector(".create");
+      createBtn.addEventListener("click", function () {
+        createBox.classList.toggle("create");
+      });
+
+      const menuBtn = document.querySelector(".menuBtn");
+      const menubar = document.querySelector(".menubar");
+      const menuAppear = document.querySelector(".menuappear");
+
+      menuBtn.addEventListener("click", () => {
+        menubar.classList.toggle("inactive");
+        menuAppear.classList.toggle("active");
+      });
+    </script>
+  </body>
+</html>
